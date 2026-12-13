@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport Photo Maker Pro — Create Professional Passport Photos Online Free</title>
+<meta name="description" content="Make passport, visa and ID photos online for 50+ countries. Crop to exact size, change background, check quality and print photo sheets — 100% free, private, processed on your device.">
+<link rel="canonical" href="https://huain12.github.io/passport-photo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Passport Photo Maker Pro — Create Professional Passport Photos Online">
+<meta property="og:description" content="Free passport & visa photo maker for 50+ countries. Exact sizes, background change, quality check, print sheets. Photos never leave your device.">
+<meta property="og:url" content="https://huain12.github.io/passport-photo/">
+<meta property="og:image" content="https://huain12.github.io/passport-photo/images/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Passport Photo Maker Pro","url":"https://huain12.github.io/passport-photo/","applicationCategory":"PhotoApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Create passport, visa and ID photos online for 50+ countries with exact sizes, background editing, quality check and print sheets. Photos are processed locally on your device."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is Passport Photo Maker Pro free?","acceptedAnswer":{"@type":"Answer","text":"Yes. All tools — cropping, background editing, quality check, print sheets and downloads — are completely free with no account and no watermark."}},
+{"@type":"Question","name":"Are my photos uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Your photo is processed entirely inside your browser on your own device. Nothing is uploaded anywhere."}},
+{"@type":"Question","name":"Will my photo definitely be accepted?","acceptedAnswer":{"@type":"Answer","text":"No tool can guarantee acceptance. We follow published size and background requirements, but final acceptance always depends on the issuing authority."}},
+{"@type":"Question","name":"What size is a US passport photo?","acceptedAnswer":{"@type":"Answer","text":"A US passport photo is 2×2 inches (51×51 mm) with a white or off-white background."}}]}
+</script>
+</head>
+<body>
+<header class="site">
+ <div class="wrap nav">
+  <a class="logo" href="./"><span class="mark" aria-hidden="true">▣</span> Passport Photo Maker Pro</a>
+  <nav aria-label="Main">
+   <a href="#tool">Photo Maker</a><a href="#countries">Countries</a><a href="#print">Print</a>
+   <a href="#how">How it works</a><a href="#faq">FAQ</a><a href="about.html">About</a>
+   <button class="btn small" id="themeToggle" type="button" aria-label="Toggle dark / light theme">☀ Light</button>
+  </nav>
+ </div>
+</header>
+
+<main class="wrap">
+ <div class="hero">
+  <h1>Create Professional Passport Photos Online</h1>
+  <p>Upload a photo, pick your country, fix the background, check the quality and download or print — exact passport, visa &amp; ID sizes for 50+ countries. Free, no sign-up, and your photo never leaves your device.</p>
+  <div class="badges">
+   <span class="badge">🔒 100% private — on-device</span><span class="badge">🌍 50+ countries</span>
+   <span class="badge">🖨 Print-ready sheets</span><span class="badge">✓ No watermark</span>
+  </div>
+ </div>
+
+ <!-- ============ UPLOAD ============ -->
+ <section class="block" id="tool">
+  <div class="dropzone" id="dropzone">
+   <div style="font-size:2.2rem" aria-hidden="true">📷</div>
+   <div class="big">Drop your photo here</div>
+   <p>JPG, PNG or WebP · up to 25 MB · processed locally, never uploaded</p>
+   <div class="row" style="justify-content:center">
+    <button class="btn primary" id="btnUpload" type="button">Upload Photo</button>
+    <button class="btn" id="btnCamera" type="button">Use Camera</button>
+   </div>
+   <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" class="hidden">
+   <input type="file" id="cameraInput" accept="image/*" capture="user" class="hidden">
+   <div id="fileInfo" class="kbd-hint" style="margin-top:12px"></div>
+  </div>
+
+  <div class="card hidden" id="cameraCard" style="margin-top:14px">
+   <h3 style="margin-top:0">Camera</h3>
+   <video class="cam" id="camVideo" autoplay playsinline muted></video>
+   <div class="row" style="margin-top:12px">
+    <button class="btn primary" id="btnSnap" type="button">Take Photo</button>
+    <button class="btn" id="btnCamClose" type="button">Close Camera</button>
+   </div>
+   <p class="kbd-hint" id="camMsg"></p>
+  </div>
+ </section>
+
+ <!-- ============ WORKSPACE ============ -->
+ <section class="block" id="workspaceSection">
+  <h2 class="sec">Photo Workspace</h2>
+  <p class="sub">Drag the photo to reposition it inside the crop frame. Use the guides to centre the face and keep the head the right size.</p>
+  <div class="workspace">
+   <div>
+    <div class="stage" id="stage">
+     <div class="empty" id="stageEmpty">Your photo preview will appear here.<br>Upload a photo above to start.</div>
+     <canvas id="preview" class="hidden" width="600" height="771" aria-label="Photo preview. Drag to reposition."></canvas>
+    </div>
+    <div class="toolbar" role="toolbar" aria-label="Edit tools">
+     <button class="btn small" id="btnRotL" type="button">⟲ Rotate Left</button>
+     <button class="btn small" id="btnRotR" type="button">⟳ Rotate Right</button>
+     <button class="btn small" id="btnUndo" type="button">↩ Undo</button>
+     <button class="btn small" id="btnRedo" type="button">↪ Redo</button>
+     <button class="btn small" id="btnCompare" type="button">Before / After</button>
+     <button class="btn small" id="btnGuides" type="button">Guides: On</button>
+     <button class="btn small" id="btnReset" type="button">Reset Edits</button>
+     <button class="btn small danger" id="btnClear" type="button">Clear Photo</button>
+    </div>
+    <div class="panel">
+     <h3>Adjust</h3>
+     <label class="f" for="zoom">Zoom <span class="val" id="zoomVal">100%</span></label>
+     <input type="range" id="zoom" min="50" max="300" value="100">
+     <label class="f" for="brightness">Brightness <span class="val" id="brightnessVal">0</span></label>
+     <input type="range" id="brightness" min="-60" max="60" value="0">
+     <label class="f" for="contrast">Contrast <span class="val" id="contrastVal">0</span></label>
+     <input type="range" id="contrast" min="-60" max="60" value="0">
+     <label class="f" for="saturation">Saturation <span class="val" id="saturationVal">0</span></label>
+     <input type="range" id="saturation" min="-80" max="80" value="0">
+     <label class="f" for="exposure">Exposure <span class="val" id="exposureVal">0</span></label>
+     <input type="range" id="exposure" min="-60" max="60" value="0">
+     <label class="f" for="sharpen">Sharpening <span class="val" id="sharpenVal">0</span></label>
+     <input type="range" id="sharpen" min="0" max="100" value="0">
+    </div>
+   </div>
+
+   <div>
+    <!-- Country -->
+    <div class="panel" id="countries">
+     <h3>🌍 Country &amp; Document Size</h3>
+     <input type="search" id="presetSearch" placeholder="Search country or document… e.g. Pakistan, visa, Canada" aria-label="Search country presets">
+     <div class="preset-list" id="presetList" role="listbox" aria-label="Country photo size presets"></div>
+     <div class="spec" id="presetSpec"></div>
+     <label class="f" for="dpi">Export resolution (DPI)</label>
+     <select id="dpi"><option value="150">150 DPI</option><option value="300" selected>300 DPI (recommended)</option><option value="600">600 DPI</option></select>
+     <label class="f"><input type="checkbox" id="customToggle" style="width:auto"> Use custom size instead</label>
+     <div id="customBox" class="hidden">
+      <div class="row">
+       <div style="flex:1"><label class="f" for="customW">Width (mm)</label><input type="number" id="customW" value="35" min="10" max="200"></div>
+       <div style="flex:1"><label class="f" for="customH">Height (mm)</label><input type="number" id="customH" value="45" min="10" max="200"></div>
+      </div>
+     </div>
+     <div class="notice">Sizes marked <span class="tag approx">approx.</span> are commonly used sizes, not confirmed official specifications. Final acceptance always depends on the issuing authority — please double-check their current rules before submitting.</div>
+    </div>
+
+    <!-- Background -->
+    <div class="panel" id="background">
+     <h3>🎨 Background Studio</h3>
+     <p class="kbd-hint" style="margin-top:0">Replace the background automatically with AI (runs on your device), or paint manually with the erase / restore brush.</p>
+     <div class="row">
+      <button class="btn primary" id="btnAI" type="button">✨ AI Remove Background</button>
+      <button class="btn" id="btnBgReset" type="button">Restore Original Background</button>
+     </div>
+     <div id="aiProgressBox" class="hidden" style="margin-top:12px">
+      <progress id="aiProgress" max="100" value="0"></progress>
+      <div class="kbd-hint" id="aiStatus">Preparing…</div>
+     </div>
+     <p class="kbd-hint">AI mode downloads a small segmentation model (a few MB) from a public CDN the first time you use it. Your photo itself is never uploaded — the model runs locally in your browser.</p>
+     <label class="f">Background colour</label>
+     <div class="swatches" id="bgSwatches">
+      <button class="swatch" type="button" data-bg="#ffffff" style="background:#ffffff" title="White" aria-label="White background"></button>
+      <button class="swatch" type="button" data-bg="#2f6fd0" style="background:#2f6fd0" title="Blue" aria-label="Blue background"></button>
+      <button class="swatch" type="button" data-bg="#c0392b" style="background:#c0392b" title="Red" aria-label="Red background"></button>
+      <button class="swatch" type="button" data-bg="#e8e8e8" style="background:#e8e8e8" title="Light grey" aria-label="Light grey background"></button>
+      <button class="swatch" type="button" data-bg="transparent" title="Transparent" aria-label="Transparent background" style="background:repeating-conic-gradient(#999 0 25%,#fff 0 50%) 0 0/12px 12px"></button>
+      <input type="color" id="bgCustom" value="#ffffff" title="Custom colour" aria-label="Custom background colour">
+      <span class="kbd-hint" id="bgName">Original background</span>
+     </div>
+     <label class="f">Manual brush</label>
+     <div class="row">
+      <button class="btn small" id="brushErase" type="button">🧽 Erase (remove bg)</button>
+      <button class="btn small" id="brushRestore" type="button">🖌 Restore</button>
+      <button class="btn small" id="brushOff" type="button">Move Photo</button>
+     </div>
+     <label class="f" for="brushSize">Brush size <span class="val" id="brushSizeVal">40</span> px</label>
+     <input type="range" id="brushSize" min="5" max="140" value="40">
+     <label class="f" for="feather">Edge feather (soften cut-out edge) <span class="val" id="featherVal">1</span> px</label>
+     <input type="range" id="feather" min="0" max="8" value="1">
+    </div>
+
+    <!-- Quality -->
+    <div class="panel" id="quality">
+     <h3>✅ Quality Checker</h3>
+     <button class="btn" id="btnQuality" type="button">Run Quality Check</button>
+     <div id="qualityOut" style="margin-top:12px"><p class="kbd-hint">Upload a photo, then run the check. We measure resolution, sharpness, brightness, background uniformity, file size and output dimensions. Face position is shown as visual guidance only — this tool does not run face detection, and no check can guarantee acceptance.</p></div>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <div class="ad-slot" data-ad-placeholder="monetag-1">Advertisement placeholder — ads will appear here. They never cover the editor or download buttons.</div>
+
+ <!-- ============ PRINT ============ -->
+ <section class="block" id="print">
+  <h2 class="sec">Print Studio</h2>
+  <p class="sub">Arrange copies on a photo paper sheet with cut guides, then download a print-ready file or print directly.</p>
+  <div class="grid2">
+   <div class="card">
+    <label class="f" for="paper">Paper size</label>
+    <select id="paper">
+     <option value="4x6" selected>4 × 6 inch photo paper</option>
+     <option value="5x7">5 × 7 inch photo paper</option>
+     <option value="a4">A4 (210 × 297 mm)</option>
+     <option value="letter">US Letter (216 × 279 mm)</option>
+     <option value="custom">Custom paper…</option>
+    </select>
+    <div id="paperCustom" class="hidden"><div class="row">
+     <div style="flex:1"><label class="f" for="paperW">Paper width (mm)</label><input type="number" id="paperW" value="100" min="40" max="500"></div>
+     <div style="flex:1"><label class="f" for="paperH">Paper height (mm)</label><input type="number" id="paperH" value="150" min="40" max="500"></div>
+    </div></div>
+    <label class="f" for="copies">Number of copies <span class="val" id="copiesVal">8</span> <span class="kbd-hint" id="copiesMax"></span></label>
+    <input type="range" id="copies" min="1" max="24" value="8">
+    <div class="row">
+     <div style="flex:1"><label class="f" for="margin">Margin (mm)</label><input type="number" id="margin" value="5" min="0" max="30"></div>
+     <div style="flex:1"><label class="f" for="spacing">Spacing (mm)</label><input type="number" id="spacing" value="3" min="0" max="30"></div>
+    </div>
+    <label class="f"><input type="checkbox" id="cutGuides" checked style="width:auto"> Show cut guides</label>
+    <div class="notice info" id="printInfo">Upload a photo to build your print sheet.</div>
+    <div class="row" style="margin-top:14px">
+     <button class="btn primary" id="btnSheetJpg" type="button">Download Sheet (JPG)</button>
+     <button class="btn" id="btnSheetPng" type="button">PNG</button>
+     <button class="btn" id="btnSheetPdf" type="button">PDF</button>
+     <button class="btn" id="btnPrint" type="button">🖨 Print</button>
+    </div>
+   </div>
+   <div class="card"><canvas id="sheetPreview" class="sheet-preview" width="600" height="900"></canvas></div>
+  </div>
+ </section>
+
+ <!-- ============ EXPORT ============ -->
+ <section class="block" id="export">
+  <h2 class="sec">Download Your Photo</h2>
+  <p class="sub">Export a single photo at the exact size for your selected country and DPI.</p>
+  <div class="card">
+   <div class="row">
+    <div style="flex:1;min-width:150px"><label class="f" for="expFormat">Format</label>
+     <select id="expFormat"><option value="jpg" selected>JPG</option><option value="png">PNG</option><option value="pdf">PDF</option></select></div>
+    <div style="flex:1;min-width:150px"><label class="f" for="expQuality">JPG quality <span class="val" id="expQualityVal">92</span>%</label>
+     <input type="range" id="expQuality" min="40" max="100" value="92"></div>
+    <div style="flex:1;min-width:150px"><label class="f" for="expTargetKb">Max file size (KB, 0 = off)</label>
+     <input type="number" id="expTargetKb" value="0" min="0" max="5000"></div>
+   </div>
+   <label class="f"><input type="checkbox" id="expCustomToggle" style="width:auto"> Custom pixel dimensions</label>
+   <div id="expCustomBox" class="hidden"><div class="row">
+    <div style="flex:1"><label class="f" for="expW">Width (px)</label><input type="number" id="expW" value="413" min="50" max="4000"></div>
+    <div style="flex:1"><label class="f" for="expH">Height (px)</label><input type="number" id="expH" value="531" min="50" max="4000"></div>
+   </div></div>
+   <div class="notice info" id="exportInfo">Output size will appear here after you upload a photo.</div>
+   <div class="row" style="margin-top:14px">
+    <button class="btn primary" id="btnDownload" type="button">⬇ Download Photo</button>
+   </div>
+   <p class="kbd-hint">Transparent background requires PNG. PDF is generated on your device with the photo embedded at its exact physical size.</p>
+  </div>
+ </section>
+
+ <div class="ad-slot" data-ad-placeholder="monetag-2">Advertisement placeholder</div>
+
+ <!-- ============ HOW ============ -->
+ <section class="block" id="how">
+  <h2 class="sec">How It Works</h2>
+  <p class="sub">Four steps, about one minute.</p>
+  <div class="steps">
+   <div class="step"><div class="n">1</div><b>Upload or take a photo</b><p class="kbd-hint">Face the camera against a plain wall, good light, neutral expression, no shadows on the face.</p></div>
+   <div class="step"><div class="n">2</div><b>Pick your country</b><p class="kbd-hint">We crop to the exact passport, visa or ID size and show head-position guides.</p></div>
+   <div class="step"><div class="n">3</div><b>Fix the background</b><p class="kbd-hint">One-tap AI background removal on your device, or paint manually with the brush. Choose white, blue, red, grey or custom.</p></div>
+   <div class="step"><div class="n">4</div><b>Check &amp; download</b><p class="kbd-hint">Run the quality checker, then download a single photo or a print-ready sheet.</p></div>
+  </div>
+ </section>
+
+ <!-- ============ COUNTRY GUIDE ============ -->
+ <section class="block" id="guide">
+  <h2 class="sec">Passport Photo Sizes by Country</h2>
+  <p class="sub">Popular sizes at a glance. Select any country in the tool above for full details.</p>
+  <div class="card table-scroll"><table>
+   <thead><tr><th>Country</th><th>Document</th><th>Size</th><th>Background</th><th>Guide</th></tr></thead>
+   <tbody id="guideTable"></tbody>
+  </table></div>
+ </section>
+
+ <!-- ============ FAQ ============ -->
+ <section class="block" id="faq">
+  <h2 class="sec">Frequently Asked Questions</h2>
+  <p class="sub">Everything else you need to know.</p>
+  <details><summary>Is it really free?</summary><p>Yes — cropping, background editing, quality check, print sheets and all downloads are free, with no account and no watermark.</p></details>
+  <details><summary>Are my photos uploaded anywhere?</summary><p>No. Everything runs locally in your browser. The only optional download is the small AI segmentation model if you tap “AI Remove Background” — your photo itself never leaves your device. Use <b>Clear Photo</b> any time to wipe it from the page.</p></details>
+  <details><summary>Will my photo definitely be accepted?</summary><p>No tool can guarantee that. We follow published size and background requirements and flag common problems, but final acceptance always depends on the issuing authority and on things like expression, glasses and lighting in your original photo.</p></details>
+  <details><summary>What photo should I start with?</summary><p>A recent, sharp, front-facing photo against a plain wall in bright, even light. Keep a neutral expression, mouth closed, eyes open, and avoid hats, heavy shadows and other people in frame.</p></details>
+  <details><summary>How do I print the photos at the right size?</summary><p>Use the Print Studio: pick your paper (4×6, 5×7, A4 or Letter), choose how many copies, and download the sheet. Print at “actual size / 100%” — never “fit to page” — so each photo keeps its exact millimetre size.</p></details>
+  <details><summary>Which DPI should I choose?</summary><p>300 DPI is the standard for print and most online applications. Choose 600 DPI only if the authority asks for it, and 150 DPI for small file-size limits. The tool tells you honestly if your original photo is too small for the DPI you picked.</p></details>
+ </section>
+</main>
+
+<footer class="site">
+ <div class="wrap">
+  <div class="cols">
+   <div style="flex:2;min-width:220px"><b style="color:var(--text)">Passport Photo Maker Pro</b>
+    <p>Free passport, visa and ID photos for 50+ countries — made privately on your device.</p></div>
+   <div><b style="color:var(--text)">Popular sizes</b>
+    <a href="pakistan-passport-photo-size.html">Pakistan passport photo size</a>
+    <a href="usa-passport-photo-size.html">USA passport photo size</a>
+    <a href="uk-passport-photo-size.html">UK passport photo size</a>
+    <a href="canada-passport-photo-size.html">Canada passport photo size</a>
+    <a href="india-passport-photo-size.html">India passport photo size</a>
+    <a href="uae-passport-photo-size.html">UAE passport photo size</a></div>
+   <div><b style="color:var(--text)">Site</b>
+    <a href="about.html">About</a><a href="contact.html">Contact</a>
+    <a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a>
+    <a href="disclaimer.html">Disclaimer</a></div>
+  </div>
+  <p style="margin-top:22px">© 2026 Passport Photo Maker Pro. Not affiliated with any government. Always confirm current photo requirements with the issuing authority.</p>
+ </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/presets.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
